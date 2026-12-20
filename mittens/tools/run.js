@@ -7,7 +7,7 @@ function kmeans(px,k,it=12){let c=[];for(let i=0;i<k;i++)c.push(px[Math.floor(i*
 function trace(w,h,lab,pal,opts){ // lab: index per pixel, -1 transparent
  const data=new Uint8ClampedArray(w*h*4);const P=pal.map(c=>({r:c[0],g:c[1],b:c[2],a:255}));P.push({r:0,g:0,b:0,a:0});
  for(let i=0;i<w*h;i++){const c=lab[i]<0?P[P.length-1]:P[lab[i]];data.set([c.r,c.g,c.b,c.a],i*4)}
- return IT.imagedataToSVG({width:w,height:h,data},Object.assign({pal:P,colorsampling:0,colorquantcycles:1,blurradius:0,ltres:0.5,qtres:0.5,pathomit:6,roundcoords:1,strokewidth:0,linefilter:true,viewbox:true},opts));}
+ return IT.imagedataToSVG({width:w,height:h,data},Object.assign({pal:P,colorsampling:0,colorquantcycles:1,blurradius:0,ltres:1,qtres:1,pathomit:12,roundcoords:0,strokewidth:0,linefilter:true,viewbox:true},opts));}
 (async()=>{
  // earnest
  let {data,info}=await sharp('earnest.png').ensureAlpha().raw().toBuffer({resolveWithObject:true});
@@ -25,8 +25,8 @@ function trace(w,h,lab,pal,opts){ // lab: index per pixel, -1 transparent
  for(let j=0;j<CAT.length;j++)if(s[j][3]>50)ALL[j]=s[j].slice(0,3).map(v=>Math.round(v/s[j][3]));
  assign();
  console.log('smirk cat pal',JSON.stringify(ALL.slice(0,CAT.length)),'bg',JSON.stringify(BG));
- fs.writeFileSync('smirk_full.svg',trace(info.width,info.height,lab,ALL,{pathomit:10}));
+ fs.writeFileSync('smirk_full.svg',trace(info.width,info.height,lab,ALL,{pathomit:16}));
  // cat-only layer
  const lab2=lab.map(v=>v>=CAT.length?-1:v);
- fs.writeFileSync('smirk_cat.svg',trace(info.width,info.height,lab2,ALL.slice(0,CAT.length),{pathomit:10}));
+ fs.writeFileSync('smirk_cat.svg',trace(info.width,info.height,lab2,ALL.slice(0,CAT.length),{pathomit:16}));
 })();
