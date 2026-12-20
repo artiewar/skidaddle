@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mittens – Smirk &amp; Earnest</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:center;
+       background:#1c2430;font-family:system-ui,sans-serif;color:#eee;padding:32px;box-sizing:border-box}
+  figure{margin:0;text-align:center}
+  svg{width:min(42vw,480px);height:auto;border-radius:16px;display:block}
+  figcaption{margin-top:10px;font-size:18px;letter-spacing:.05em}
+</style>
+</head>
+<body>
+
+<!-- Shared cat parts -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <radialGradient id="teal" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#3f8a86"/><stop offset=".6" stop-color="#2a5f6e"/><stop offset="1" stop-color="#223f5c"/>
+    </radialGradient>
+    <radialGradient id="noseG" cx="50%" cy="40%" r="60%">
+      <stop offset="0" stop-color="#f6c4c0"/><stop offset="1" stop-color="#efaaa8"/>
+    </radialGradient>
+
+    <g id="cat">
+      <!-- outline halo -->
+      <g fill="#f4e4da" stroke="#f4e4da" stroke-width="26" stroke-linejoin="round">
+        <path d="M245 505 C215 600 200 700 190 800 L612 800 C602 700 588 600 556 505 Z"/>
+        <path d="M168 300 L148 48 C156 26 176 24 192 36 L320 170 Z"/>
+        <path d="M632 300 L652 48 C644 26 624 24 608 36 L480 170 Z"/>
+        <path d="M400 140 C525 140 612 195 626 290 L650 326 L628 334 C640 405 600 470 540 500 C490 522 440 526 400 524 C360 526 310 522 260 500 C200 470 160 405 172 334 L150 326 L174 290 C188 195 275 140 400 140 Z"/>
+      </g>
+
+      <!-- body -->
+      <path d="M245 505 C215 600 200 700 190 800 L612 800 C602 700 588 600 556 505 Z" fill="#e4d1c3"/>
+      <path d="M232 560 C215 640 205 720 198 800 L300 800 C290 720 280 640 262 560 Z" fill="#e3c29a"/>
+      <path d="M568 560 C585 640 595 720 602 800 L500 800 C510 720 520 640 538 560 Z" fill="#e3c29a"/>
+      <path d="M305 600 C340 575 460 575 495 600 C505 680 495 750 485 800 L315 800 C305 750 295 680 305 600 Z" fill="#ecdfd6"/>
+      <path d="M375 585 L388 620 L398 585 Z M402 585 L412 615 L425 585 Z" fill="#e4d1c3"/>
+      <!-- body stripes -->
+      <g fill="#d49c6c">
+        <path d="M205 625 L280 645 L210 655 Z"/>
+        <path d="M200 680 L258 690 L202 700 Z"/>
+        <path d="M235 715 L318 705 L312 745 Z"/>
+        <path d="M595 625 L520 645 L590 655 Z"/>
+        <path d="M600 680 L520 692 L598 705 Z"/>
+        <path d="M565 735 L485 725 L490 765 Z"/>
+        <path d="M600 760 L540 770 L602 780 Z"/>
+      </g>
+      <!-- collar ruff -->
+      <path d="M262 505 C300 530 350 545 400 548 C450 545 500 530 540 505 C510 535 460 560 400 562 C340 560 290 535 262 505 Z" fill="#d49c6c"/>
+      <path d="M255 520 C300 560 350 570 400 572 C450 570 500 560 545 520 C510 548 470 556 455 568 L400 580 L345 568 C330 556 290 548 255 520 Z" fill="#e3c29a" opacity=".8"/>
+
+      <!-- ears -->
+      <path d="M168 300 L148 48 C156 26 176 24 192 36 L320 170 Z" fill="#e3c29a"/>
+      <path d="M182 250 L170 72 C175 62 182 62 190 70 L290 172 Z" fill="#c98f86"/>
+      <path d="M632 300 L652 48 C644 26 624 24 608 36 L480 170 Z" fill="#e3c29a"/>
+      <path d="M618 250 L630 72 C625 62 618 62 610 70 L510 172 Z" fill="#c98f86"/>
+      <!-- ear fluff -->
+      <g fill="#e4d1c3">
+        <path d="M200 270 L222 140 L240 230 L262 160 L270 250 Z"/>
+        <path d="M600 270 L578 140 L560 230 L538 160 L530 250 Z"/>
+      </g>
+
+      <!-- head -->
+      <path d="M400 140 C525 140 612 195 626 290 L650 326 L628 334 C640 405 600 470 540 500 C490 522 440 526 400 524 C360 526 310 522 260 500 C200 470 160 405 172 334 L150 326 L174 290 C188 195 275 140 400 140 Z" fill="#e4d1c3"/>
+      <!-- forehead tan -->
+      <path d="M232 192 C300 150 500 150 568 192 C602 222 612 255 606 282 C560 255 500 250 470 290 C450 322 430 380 400 402 C370 380 350 322 330 290 C300 250 240 255 194 282 C188 255 198 222 232 192 Z" fill="#e3c29a"/>
+      <!-- tuft on top -->
+      <path d="M345 148 L368 118 L378 142 L415 112 L422 142 L458 126 L455 150 Z" fill="#d49c6c"/>
+      <!-- forehead stripes -->
+      <g fill="#d49c6c">
+        <path d="M338 150 C352 175 362 205 368 225 C372 195 372 170 365 145 Z"/>
+        <path d="M386 145 C392 180 395 205 400 232 C405 205 408 180 414 145 Z"/>
+        <path d="M462 150 C448 175 438 205 432 225 C428 195 428 170 435 145 Z"/>
+        <path d="M366 222 C368 245 372 262 378 275 C382 258 384 240 382 222 Z"/>
+        <path d="M434 222 C432 245 428 262 422 275 C418 258 416 240 418 222 Z"/>
+        <path d="M282 175 L298 210 L310 170 Z"/>
+        <path d="M518 175 L502 210 L490 170 Z"/>
+      </g>
+      <!-- cheek tufts & stripes -->
+      <g fill="#e4d1c3">
+        <path d="M176 300 L130 318 L178 328 L140 352 L184 352 Z"/>
+        <path d="M624 300 L670 318 L622 328 L660 352 L616 352 Z"/>
+      </g>
+      <g fill="#d49c6c">
+        <path d="M184 380 C200 360 220 352 240 352 C222 370 210 385 200 400 Z"/>
+        <path d="M616 380 C600 360 580 352 560 352 C578 370 590 385 600 400 Z"/>
+      </g>
+      <!-- eye sockets -->
+      <path d="M232 300 C250 255 300 240 335 262 C368 290 372 370 350 410 C325 440 270 440 245 410 C228 385 222 335 232 300 Z" fill="#ebdfd6"/>
+      <path d="M568 300 C550 255 500 240 465 262 C432 290 428 370 450 410 C475 440 530 440 555 410 C572 385 578 335 568 300 Z" fill="#ebdfd6"/>
+
+      <!-- muzzle -->
+      <path d="M292 462 C320 428 372 438 400 444 C428 438 480 428 508 462 C498 505 448 522 400 522 C352 522 302 505 292 462 Z" fill="#f2eeee"/>
+      <g stroke="#e4d6cf" stroke-width="5" stroke-linecap="round" fill="none">
+        <path d="M368 470 C340 466 315 468 296 476"/>
+        <path d="M368 482 C344 482 322 488 306 498"/>
+        <path d="M432 470 C460 466 485 468 504 476"/>
+        <path d="M432 482 C456 482 478 488 494 498"/>
+      </g>
+      <!-- nose -->
+      <path d="M400 412 C380 412 362 420 364 436 C366 450 388 462 400 466 C412 462 434 450 436 436 C438 420 420 412 400 412 Z" fill="url(#noseG)"/>
+      <ellipse cx="400" cy="434" rx="15" ry="6" fill="#f7dcd6"/>
+    </g>
+
+    <!-- iris + pupil, centred at origin -->
+    <g id="eyeL">
+      <ellipse cx="0" cy="0" rx="58" ry="52" fill="#5a5f3d"/>
+      <circle cx="6" cy="2" r="44" fill="#1d1914"/>
+      <circle cx="10" cy="-12" r="10" fill="#fff"/>
+    </g>
+    <g id="eyeR">
+      <ellipse cx="0" cy="0" rx="58" ry="52" fill="#5a5f3d"/>
+      <circle cx="-6" cy="2" r="44" fill="#1d1914"/>
+      <circle cx="2" cy="-12" r="10" fill="#fff"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- EARNEST -->
+<figure>
+<svg viewBox="0 0 800 800">
+  <rect width="800" height="800" fill="#fff"/>
+  <use href="#cat"/>
+  <!-- eyes -->
+  <clipPath id="eL1"><ellipse cx="300" cy="368" rx="60" ry="56"/></clipPath>
+  <clipPath id="eR1"><ellipse cx="500" cy="368" rx="60" ry="56"/></clipPath>
+  <ellipse cx="300" cy="368" rx="62" ry="58" fill="#d49c6c"/>
+  <ellipse cx="500" cy="368" rx="62" ry="58" fill="#d49c6c"/>
+  <use href="#eyeL" x="300" y="370"/>
+  <use href="#eyeR" x="500" y="370"/>
+  <!-- soft lids (sad tilt: raised toward middle) -->
+  <path d="M236 340 C255 312 300 302 352 318 C345 305 320 290 290 292 C258 296 240 315 236 340 Z" fill="#fff"/>
+  <path d="M564 340 C545 312 500 302 448 318 C455 305 480 290 510 292 C542 296 560 315 564 340 Z" fill="#fff"/>
+  <!-- brows -->
+  <path d="M250 300 C280 270 320 262 348 282 C330 250 300 240 270 255 Z" fill="#ebdfd6"/>
+  <path d="M550 300 C520 270 480 262 452 282 C470 250 500 240 530 255 Z" fill="#ebdfd6"/>
+  <!-- mouth: gentle frown -->
+  <g stroke="#a85a5c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M378 452 L400 468 L422 452"/>
+    <path d="M400 468 L400 494"/>
+    <path d="M370 502 Q400 488 430 502"/>
+  </g>
+</svg>
+<figcaption>Earnest</figcaption>
+</figure>
+
+<!-- SMIRK -->
+<figure>
+<svg viewBox="0 0 800 800">
+  <rect width="800" height="800" fill="url(#teal)"/>
+  <g fill="#ffffff" opacity=".05">
+    <rect x="20" y="250" width="110" height="110"/><rect x="660" y="300" width="120" height="120"/>
+    <rect x="120" y="620" width="90" height="90"/><rect x="600" y="600" width="100" height="100"/>
+  </g>
+  <use href="#cat"/>
+  <!-- eyes, clipped by half-closed lids -->
+  <clipPath id="lidL"><path d="M230 346 C260 336 310 338 362 352 L362 450 L230 450 Z"/></clipPath>
+  <clipPath id="lidR"><path d="M570 346 C540 336 490 338 438 352 L438 450 L570 450 Z"/></clipPath>
+  <g clip-path="url(#lidL)">
+    <ellipse cx="300" cy="372" rx="62" ry="58" fill="#d49c6c"/>
+    <use href="#eyeL" x="300" y="376"/>
+  </g>
+  <g clip-path="url(#lidR)">
+    <ellipse cx="500" cy="372" rx="62" ry="58" fill="#d49c6c"/>
+    <use href="#eyeR" x="500" y="376"/>
+  </g>
+  <!-- lid edge (smug, sloping down toward nose) -->
+  <path d="M234 352 C262 334 312 334 362 354 C312 346 262 344 234 360 Z" fill="#fff"/>
+  <path d="M566 352 C538 334 488 334 438 354 C488 346 538 344 566 360 Z" fill="#fff"/>
+  <!-- brows angled in -->
+  <path d="M240 312 C280 300 330 312 360 338 C330 296 280 282 244 296 Z" fill="#ebdfd6"/>
+  <path d="M560 312 C520 300 470 312 440 338 C470 296 520 282 556 296 Z" fill="#ebdfd6"/>
+  <!-- mouth: one-sided smirk -->
+  <g stroke="#a85a5c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M380 452 L400 468 L420 454"/>
+    <path d="M400 468 L398 488"/>
+    <path d="M362 500 Q410 506 440 480"/>
+  </g>
+</svg>
+<figcaption>Smirk</figcaption>
+</figure>
+
+</body>
+</html>
